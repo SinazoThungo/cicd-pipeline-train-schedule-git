@@ -64,3 +64,23 @@ jobs:
           path: reports/policy-validation.json
           retention-days: 7
           if-no-files-found: error
+
+      - name: Scan CloudFormation configurations
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: 'v0.77.0'
+          scan-type: 'config'
+          scan-ref: 'infrastructure/cloudformation/'
+          format: 'json'
+          output: 'reports/iac-scan.json'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
+
+      - name: Upload IaC scan report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: iac-scan-report
+          path: reports/iac-scan.json
+          retention-days: 7
+          if-no-files-found: error
