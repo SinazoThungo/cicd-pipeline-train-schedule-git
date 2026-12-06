@@ -50,8 +50,8 @@ jobs:
       - name: Validate CloudFormation policies
         run: |
           cfn-guard validate \
-            --data infrastructure/cloudformation/template.yml \
-            --rules security/policies/cloudformation.guard \
+            --data main.yml \
+            --rules cloudformation.guard \
             --output-format json \
             --show-summary none \
             > reports/policy-validation.json
