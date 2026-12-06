@@ -70,7 +70,7 @@ jobs:
         with:
           version: 'v0.77.0'
           scan-type: 'config'
-          scan-ref: 'infrastructure/cloudformation/'
+          scan-ref: 'main.yml'
           format: 'json'
           output: 'reports/iac-scan.json'
           severity: 'HIGH,CRITICAL'
